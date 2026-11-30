@@ -15,20 +15,20 @@ class PageRepository13 extends PageRepository
 {
     public function getPageShortcut($shortcutFieldValue, $shortcutMode, $thisUid, $iteration = 20, $pageLog = [], $disableGroupCheck = false, bool $resolveRandomPageShortcuts = true)
     {
-        if (!$shortcutFieldValue) {
-            return [];
+        // An empty value (or 0) is valid: the modes "first subpage", "random subpage" and "parent page"
+        // resolve the target without it, so the core has to handle it.
+        if ($shortcutFieldValue) {
+            [$recordTable, $recordUid] = BackendUtility::splitTable_Uid((string) $shortcutFieldValue);
+            if ('pages' === $recordTable) {
+                $shortcutFieldValue = (string) $recordUid;
+            } elseif ('tt_content' === $recordTable) {
+                $recordPid = BackendUtility::getRecord($recordTable, $recordUid, 'pid');
+                $shortcutFieldValue = (string) ($recordPid['pid'] ?? '');
+            }
         }
 
-        [$recordTable, $recordUid] = BackendUtility::splitTable_Uid($shortcutFieldValue);
-        if ('pages' === $recordTable) {
-            $shortcutFieldValue = (string) $recordUid;
-        } elseif ('tt_content' === $recordTable) {
-            $recordPid = BackendUtility::getRecord($recordTable, $recordUid, 'pid');
-            $shortcutFieldValue = (string) $recordPid['pid'];
-        }
-
-        if (MathUtility::canBeInterpretedAsInteger($shortcutFieldValue)) {
-            return parent::getPageShortcut($shortcutFieldValue, $shortcutMode, $thisUid, $iteration, $pageLog, $disableGroupCheck);
+        if (!$shortcutFieldValue || MathUtility::canBeInterpretedAsInteger($shortcutFieldValue)) {
+            return parent::getPageShortcut((string) $shortcutFieldValue, $shortcutMode, $thisUid, $iteration, $pageLog, $disableGroupCheck, $resolveRandomPageShortcuts);
         }
 
         // ---- CHANGE int to trim!!!
