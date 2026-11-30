@@ -8,7 +8,11 @@ services:
     resource: '../Classes/*'
     exclude: [
         '../Classes/Domain/Model/*',
-        '../Classes/Overrides/*'
+        '../Classes/Overrides/*',
+        # legacy integrations (TYPO3 < 12/13), their interfaces do not exist in TYPO3 14
+        '../Classes/Hooks/*',
+        '../Classes/Upgrade/*',
+        '../Classes/ShortcutLinkHandler.php'
     ]
 
   HDNET\CustomShortcut\EventListener\PageLinkFragmentListener:

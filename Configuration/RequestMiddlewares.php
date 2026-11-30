@@ -8,6 +8,7 @@ return [
             'target' => CustomShortcutMiddleware::class,
             'before' => [
                 'typo3/cms-frontend/tsfe',
+                'typo3/cms-frontend/shortcut-and-mountpoint-redirect',
                 'typo3/cms-adminpanel/sql-logging',
                 'typo3/cms-frontend/preview-simulator',
             ],

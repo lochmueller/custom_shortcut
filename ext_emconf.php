@@ -19,7 +19,7 @@ $EM_CONF[$_EXTKEY] = [
     'constraints' => [
         'depends' => [
             'php' => '8.2.0-8.5.999',
-            'typo3' => '11.5.0-13.4.999',
+            'typo3' => '11.5.0-14.4.999',
         ],
     ],
     'autoload' => [
