@@ -10,3 +10,9 @@ services:
         '../Classes/Domain/Model/*',
         '../Classes/Overrides/*'
     ]
+
+  HDNET\CustomShortcut\EventListener\PageLinkFragmentListener:
+    tags:
+      - name: event.listener
+        identifier: 'custom-shortcut/page-link-fragment'
+        event: TYPO3\CMS\Frontend\Event\ModifyPageLinkConfigurationEvent

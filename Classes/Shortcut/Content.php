@@ -8,7 +8,7 @@ use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Utility\VersionNumberUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 
-class Content implements ShortcutInterface
+class Content implements ShortcutInterface, FragmentAwareShortcutInterface
 {
     public function getTableName(): string
     {
@@ -34,5 +34,10 @@ class Content implements ShortcutInterface
         }
 
         return $contentObjectRenderer->getTypoLink_URL($record['pid']).'#c'.$id;
+    }
+
+    public function resolveFragment(int $recordId): string
+    {
+        return 'c'.$recordId;
     }
 }
