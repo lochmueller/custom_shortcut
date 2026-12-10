@@ -1,6 +1,7 @@
 <?php
 
 use HDNET\CustomShortcut\Middleware\CustomShortcutMiddleware;
+use HDNET\CustomShortcut\Middleware\PageModuleShortcutMiddleware;
 
 return [
     'frontend' => [
@@ -14,6 +15,14 @@ return [
             ],
             'after' => [
                 'typo3/cms-frontend/page-resolver',
+            ],
+        ],
+    ],
+    'backend' => [
+        'custom-shortcut/page-module' => [
+            'target' => PageModuleShortcutMiddleware::class,
+            'after' => [
+                'typo3/cms-backend/page-context',
             ],
         ],
     ],
